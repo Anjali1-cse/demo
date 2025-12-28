@@ -1,0 +1,93 @@
+package tree_example;
+
+import java.util.Scanner;
+
+public class Tree_Class
+{
+    Node root;
+
+    void insert(Node r,Node n)//r is root/parent  n is new node
+    {
+        if(root==null)//first node
+            root=n;
+        else
+        {
+            if(n.data<r.data)//left
+            {
+                if(r.left==null)
+                    r.left=n;
+                else
+                    insert(r.left,n);//go to left and explore
+            }
+            else
+            {
+                if(r.right==null)
+                    r.right=n;
+                else
+                    insert(r.right,n);//go to right and explore
+            }
+
+        }
+    }
+    void inorder(Node r)
+    {
+        if(r!=null)//LPR
+        {
+            inorder(r.left);//L
+            System.out.print(r.data+",");//P
+            inorder(r.right);//R
+        }
+    }
+    void preorder(Node r)
+    {
+        if(r!=null)//PLR
+        {
+        	
+            System.out.print(r.data+",");//P
+            preorder(r.left);//L
+            preorder(r.right);//R
+            
+        }
+    }
+    void postorder(Node r)
+    {
+        if(r!=null)//LRP
+        {
+        	postorder(r.left);//L
+        	postorder(r.right);//R
+            System.out.print(r.data+",");//P
+            
+        }
+    }
+
+    public static void main(String[] args) {
+        Tree_Class t=new Tree_Class();
+        t.insert(t.root,new Node(10));
+        t.insert(t.root,new Node(20));
+        t.insert(t.root,new Node(5));
+        t.insert(t.root,new Node(15));
+        t.insert(t.root,new Node(30));
+        System.out.print("\nInorder:");
+        Scanner sc = new Scanner(System.in);
+        int ch = sc.nextInt();
+        do {
+        	System.out.println("Tree menu:");
+        	System.out.println("1: inorder");
+        	System.out.println("2: preorder");
+        	System.out.println("3: postorder");
+        	System.out.println("0: Exist");
+        	
+        	switch(ch) {
+        	case 1:  t.inorder(t.root);
+        	           break;
+        	case 2:   t.preorder(t.root);      break;
+        	case 3:  t.postorder(t.root);   break;
+        	case 0:  System.out.println("existing...");
+        	default: System.out.println("");
+        	}
+        }while(ch != 0);
+       
+                
+    }
+}
+

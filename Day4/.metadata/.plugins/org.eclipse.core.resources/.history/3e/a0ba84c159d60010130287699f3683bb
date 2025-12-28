@@ -1,0 +1,78 @@
+package tree_example;
+
+import java.util.Scanner;
+
+public class Tree_Class
+{
+    Node root;
+
+    void insert(Node r,Node n)//r is root/parent  n is new node
+    {
+        if(root==null)//first node
+            root=n;
+        else
+        {
+            if(n.data<r.data)//left
+            {
+                if(r.left==null)
+                    r.left=n;
+                else
+                    insert(r.left,n);//go to left and explore
+            }
+            else
+            {
+                if(r.right==null)
+                    r.right=n;
+                else
+                    insert(r.right,n);//go to right and explore
+            }
+
+        }
+    }
+    void inorder(Node r)
+    {
+        if(r!=null)//LPR
+        {
+            inorder(r.left);//L
+            System.out.print(r.data+",");//P
+            inorder(r.right);//R
+        }
+    }
+    void preorder(Node r)
+    {
+        if(r!=null)//PLR
+        {
+        	
+            System.out.print(r.data+",");//P
+            preorder(r.left);//L
+        	inorder(r.right);//R
+            
+        }
+    }
+    void postorder(Node r)
+    {
+        if(r!=null)//LRP
+        {
+            inorder(r.left);//L
+            inorder(r.right);//R
+            System.out.print(r.data+",");//P
+            
+        }
+    }
+
+    public static void main(String[] args) {
+        Tree_Class t=new Tree_Class();
+        t.insert(t.root,new Node(10));
+        t.insert(t.root,new Node(20));
+        t.insert(t.root,new Node(5));
+        t.insert(t.root,new Node(15));
+        t.insert(t.root,new Node(30));
+        System.out.print("\nInorder:");
+        Scanner sc = new Scanner(System.in);
+        
+        t.inorder(t.root);//5,10,15,20,30
+        t.preorder(t.root);
+        t.postorder(t.root);
+    }
+}
+

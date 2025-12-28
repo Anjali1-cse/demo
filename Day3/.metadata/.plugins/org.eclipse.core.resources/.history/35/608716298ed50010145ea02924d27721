@@ -1,0 +1,76 @@
+package linked_list;
+
+public class DoublyLinkedList {
+	 Node left right;//single data member
+	    //insert_left
+	    void insert_left(int data)
+	    {
+	        Node n=new Node(data);//created node
+	        if(root==null)//not assigned till now
+	            root=n;
+	        else
+	        {
+	            n.next=root;//1:   2100
+	            root=n;//2 root=3400
+	        }
+	    }
+	    void delete_left()
+	    {
+	        if(root==null)//not assigned till now
+	            System.out.print("\nList empty");
+	        else
+	        {
+	            Node t=root;//1
+	            root=root.next;//2
+	            System.out.println(t.data+" Deleted");
+	        }
+	    }
+	    void insert_right(int data)
+	    {
+	        Node n=new Node(data);//created node
+	        if(root==null)//not assigned till now
+	            root=n;
+	        else
+	        {
+	           Node t=root;//1
+	           while(t.next!=null)//2  right most
+	               t=t.next;
+	           t.next=n;//3
+	        }
+	    }
+	    void delete_right()
+	    {
+	        if(root==null)//not assigned till now
+	            System.out.print("\nList empty");
+	        else
+	        {
+	            Node t,t2;
+	            t=t2=root;//1
+	            while(t.next!=null)//2
+	            {
+	                t2=t;
+	                t=t.next;
+	            }
+	            if(t==root)
+	                root=null;//manual deletion
+	            else
+	                t2.next=null;//3
+	            System.out.println(t.data+" Deleted");
+	        }
+	    }
+	    void print_list()
+	    {
+	        if(root==null)//not assigned till now
+	            System.out.print("\nList empty");
+	        else {
+	            Node t;
+	            t = root;//1
+	            while (t != null)//2
+	            {
+	                System.out.print("|" + t.data + "|->");
+	                t = t.next;
+	            }
+	        }
+
+	    }
+}

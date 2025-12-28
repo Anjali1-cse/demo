@@ -1,0 +1,85 @@
+package genric_linked_list;
+
+import java.util.LinkedList;
+import java.util.Scanner;
+class Pnode
+{
+    int power;
+    float co;
+    Pnode(float co,int power)
+    {
+        this.co=co;
+        this.power=power;
+    }
+}
+
+public class Polynomial_Addition {
+    void createExpression(int hp,LinkedList<Pnode> list1) {
+    	
+    	 Scanner in=new Scanner(System.in);
+    	for(int i=hp;i>=0;i--)
+        {
+            System.out.print("\nEnter coefficient for power:"+i+":");
+            float co=in.nextFloat();
+            if(co!=0)
+            {
+                list1.add(new Pnode(co,i));
+            }
+        }	
+    	
+    }
+    void printExpression(LinkedList<Pnode> list1) {
+		for(Pnode item:list1)
+        {
+            System.out.print(item.co+"X ^"+item.power+" + ");
+        }
+	}
+    
+    LinkedList<Pnode> Addition(LinkedList<Pnode> list1, LinkedList<Pnode> list2) {
+    	//addition
+        LinkedList<Pnode> ans=new LinkedList<>();
+        for(int i1=0,i2=0;i1<list1.size() && i2< list2.size();) {
+            Pnode e1 = list1.get(i1);
+            Pnode e2 = list2.get(i2);
+            if (e1.power == e2.power) {
+                ans.add(new Pnode(e1.co + e2.co, e1.power));
+                i1++;
+                i2++;
+            }
+            else if (e1.power > e2.power) {
+                ans.add(e1);
+                i1++;
+            } else {
+                ans.add(e2);
+                i2++;
+            }
+        }
+		return ans;
+    }
+	 public static void main(String[] args) {
+		 LinkedList<Pnode> list1= new LinkedList<>();
+		 LinkedList<Pnode> list2= new LinkedList<>();
+		 Polynomial_Addition obj =  new Polynomial_Addition();
+		 Scanner in=new Scanner(System.in);
+	       
+	        System.out.print("\nEnter highest power:");
+	        int hp=in.nextInt();
+	        
+	        obj.createExpression(hp, list1);
+	        obj.printExpression(list1);
+	        
+	        System.out.print("\nEnter highest power:");
+	        hp=in.nextInt();
+	        obj.createExpression(hp, list2);
+	        obj.printExpression(list2);
+	       
+
+	        LinkedList<Pnode> ans=obj.Addition(list1,list2);
+
+	        for(Pnode item:ans)
+	        {
+	            System.out.print(item.co+"X ^"+item.power+" + ");
+	        }
+	    }
+
+}

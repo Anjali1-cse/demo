@@ -1,0 +1,1401 @@
+Q1.Array Processing
+
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class Arrayprocess {
+
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		System.out.println("Enter size of array: ");
+		int n= sc.nextInt();
+		int[] arr=new int[n];
+		
+		System.out.println("Enter array elements: ");
+		for(int i=0;i<n;i++) {
+		arr[i]=sc.nextInt();
+		}
+		
+		Arrays.sort(arr);
+		
+		System.out.println("largest= "+arr[n-1]);
+		System.out.println("secondlargest= "+arr[n-2]);
+		System.out.println("smallest= "+arr[0]);
+	}
+}
+
+
+2nd Method
+
+import java.util.Scanner;
+
+public class ArrayProcessing {
+
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		System.out.println("Enter size of array: ");
+		int n= sc.nextInt();
+		
+			int[] arr=new int[n];
+			
+			System.out.println("Enter array elements: ");
+			for(int i=0;i<n;i++) {
+				arr[i]=sc.nextInt();
+			}
+			
+			int largest=arr[0];
+			int smallest =arr[0];
+			int secondlarge=Integer.MIN_VALUE;
+			
+			for(int i=0;i<n;i++) {
+				if(arr[i]>largest) {
+					secondlarge=largest;
+					largest=arr[i];
+				}
+				else if(arr[i]>largest && arr[i]!=largest) {
+					secondlarge=arr[i];
+				}
+				if(arr[i]<smallest) {
+					smallest=arr[i];
+				}
+			}
+			
+			System.out.println("largest= "+largest);
+			System.out.println("Secondlarge= "+secondlarge);
+			System.out.println("smallest= "+smallest);
+		}
+
+	}
+
+Q2.Searching Algorithm
+
+package example.arrays;
+import java.util.Scanner;
+public class Searching
+{
+	    static int binary_search(int a[], int start, int end, int key) {
+	        if (start <= end) {
+	            int mid = (start + end) / 2;
+	            //for searching
+	            if (key == a[mid])//found go
+	                return mid;
+	            else {//search either side
+	                if (key < a[mid])
+	                    return binary_search(a, start, mid - 1, key);//left half
+	                else
+	                    return binary_search(a, mid + 1, end, key);//right half
+	            }
+	        } else
+	            return -1;
+	    }
+
+	    public static void main(String[] args) {
+	        Scanner sc = new Scanner(System.in);
+	        
+	        System.out.println("Enter the size of the array: ");
+	        int n = sc.nextInt();
+	        int[] a = new int[n];
+	        System.out.println("Enter the sorted elements: ");
+	        for (int i = 0; i < n; i++)
+	            a[i] = sc.nextInt();
+	        System.out.print("Enter the element to search: ");
+	        int key = sc.nextInt();
+
+	        int result = binary_search(a, 0, n - 1, key);
+
+	        if (result != -1)
+	            System.out.println("Element found at index: " + result);
+	        else
+	            System.out.println("Element not found");
+	    }
+	   
+	}
+
+Q3. Sorting Algorithm
+
+package example.mergesort;
+import java.util.Scanner;
+public class Merge_Sort {
+
+	    static void merger(int a[], int start, int mid, int end) {
+	        int i, j;
+	        i = start;
+	        j = mid + 1;
+	        int temp[], tindex;
+	        temp = new int[a.length];
+	        tindex = start;
+
+	        while (i <= mid && j <= end) {
+	            if (a[i] < a[j])
+	                temp[tindex++] = a[i++];
+	            else
+	                temp[tindex++] = a[j++];
+	        }
+
+	        while (i <= mid)
+	            temp[tindex++] = a[i++];
+
+	        while (j <= end)
+	            temp[tindex++] = a[j++];
+
+	        for (i = start; i <= end; i++)
+	            a[i] = temp[i];
+	    }
+
+	    static void mergeSort(int a[], int start, int end) {
+	        if (start < end) {
+	            int mid = (start + end) / 2;
+	            mergeSort(a, start, mid);
+	            mergeSort(a, mid + 1, end);
+	            merger(a, start, mid, end);
+	        }
+	    }
+
+	    static void display(int a[]) {
+	        for (int i : a)
+	            System.out.print(i + " ");
+	        System.out.println();
+	    }
+
+	    public static void main(String[] args) {
+	        Scanner sc = new Scanner(System.in);
+	        System.out.println("Enter the size");
+	        int n = sc.nextInt();
+	        int[] a = new int[n];
+	        System.out.println("Enter the numbers");
+	        for (int i = 0; i < n; i++)
+	            a[i] = sc.nextInt();
+
+	        System.out.println("Before Sorting:");
+	        display(a);
+
+	        mergeSort(a, 0, n - 1);
+
+	        System.out.println("After Sorting:");
+	        display(a);
+	    }
+	}
+
+
+
+Q4.Stack Implementation
+
+package Stack_Examples;
+
+import java.util.Scanner;
+
+public class Stack {
+	
+	
+	int tos,MaxSize,stack[];
+    void create_stack(int size)
+    {
+        MaxSize=size;
+        tos=-1;//init as stack starts from 0th index(Array)
+        stack=new int[MaxSize];
+    }
+    
+    //push:Inserts one element on top of the stack.
+    //tos+1 and then accept the element
+    void push(int data)
+    {
+        tos++;
+        stack[tos]=data;
+        //stack[++tos]=data;
+    }
+    
+    //is_full:
+    // if tos is at last location return true(full)e else false
+    boolean is_full()
+    {
+        if(tos==MaxSize-1)
+            return true;
+        else
+            return false;
+        //return(tos==MaxSize-1);
+    }
+    
+    //pop:
+    // Remove and returns the topmost element from the stack by reducing tos-1.
+    int pop()
+    {
+       int temp=stack[tos];
+       tos--;//reduced
+        return(temp);
+        //return(stack[tos--]);
+    }
+
+    //is_empty
+    //Sources at -1, that means stack is empty, so returns true.
+    boolean is_empty()
+    {
+        if(tos==-1)
+            return true;
+        else
+            return false;
+        //return(tos==-1);
+    }
+    
+    //peek
+    // only returns the topmost element from the stack.
+    int peek()
+    {
+        return(stack[tos]);
+    }
+    void print_stack()//print stack in LIFO manner means from top to bottom
+    {
+        for(int i=tos;i>=0;i--)
+            System.out.println(stack[i]);
+    }
+    
+
+    public static void main(String[] args)
+    {
+        Stack obj=new Stack();   //obj of class
+        Scanner in=new Scanner(System.in);
+        System.out.println("Enter size of stack:");
+        int size=in.nextInt();
+        int choice=0;
+        obj.create_stack(size);   //create stack
+        do
+        {
+            System.out.print("\nStack Menu");
+            System.out.print("\n----------");
+            System.out.print("\n1.Push");
+            System.out.print("\n2.Pop");
+            System.out.print("\n3.Peek");
+            System.out.print("\n4.Print");
+            System.out.print("\n0.Exit");
+            System.out.print("\n:");
+            choice=in.nextInt();
+            switch (choice) {
+                case 1:
+                    if (!obj.is_full())//not full
+                    {
+                        System.out.print("\nEnter Data:");
+                        int data=in.nextInt();
+                        obj.push(data);
+                        System.out.print("\n"+data+" pushed");
+                    }
+                    else
+                        System.out.print("\nStack Full");
+                    break;
+                case 2:
+                    if (!obj.is_empty())//not empty
+                    {
+                        System.out.print("\n"+obj.pop()+" is poped..");
+                    }
+                    else
+                        System.out.print("\nStack Empty");
+                    break;
+                case 3:
+                    if (!obj.is_empty())//not empty
+                    {
+                        System.out.print("\n"+obj.peek()+" is at peek");
+                    }
+                    else
+                        System.out.print("\nStack Empty");
+                    break;
+                case 4:
+                    if (!obj.is_empty())//not empty
+                    {
+                        System.out.print("\nStack has:\n");
+                        obj.print_stack();
+                    }
+                    else
+                        System.out.print("\nStack Empty");
+                    break;
+                case 0:
+                    System.out.print("\n Thanks for using the code..KOMAL");
+                    break;
+                default:
+                    System.out.print("\nWrong Choice given.");
+                    break;
+
+            }
+        }while(choice!=0);
+    }
+
+}
+
+
+
+Q5.Queue / Circular Queue
+CIRCULAR_QUEUE
+package example.circularqueue;
+import java.util.Scanner;
+
+public class Circular_Queue {
+	    int front, rear, size, count;
+	    int[] queue;
+
+	    void createQueue(int s) {
+	        size = s;
+	        front = 0;
+	        rear = -1;
+	        count = 0;
+	        queue = new int[size];
+	    }
+
+	    boolean isFull() {
+	        return count == size;
+	    }
+
+	    boolean isEmpty() {
+	        return count == 0;
+	    }
+
+	    void enqueue(int data) {
+	        rear = (rear + 1) % size;
+	        queue[rear] = data;
+	        count++;
+	        System.out.println(data + " enqueued");
+	    }
+
+	    void dequeue() {
+	        int temp = queue[front];
+	        front = (front + 1) % size;
+	        count--;
+	        System.out.println(temp + " dequeued");
+	    }
+
+	    void display() {
+	        int i = front, c = 0;
+	        System.out.print("Queue elements: ");
+	        while (c < count) {
+	            System.out.print(queue[i] + " ");
+	            i = (i + 1) % size;
+	            c++;
+	        }
+	        System.out.println();
+	    }
+
+	    public static void main(String[] args) {
+	        Scanner sc = new Scanner(System.in);
+	        Circular_Queue cq = new Circular_Queue();
+
+	        System.out.print("Enter queue size: ");
+	        int s = sc.nextInt();
+	        cq.createQueue(s);
+
+	        int choice;
+	        do {
+	            System.out.println("\n1.Enqueue");
+	            System.out.println("\n2.Dequeue");
+	            System.out.println("\n3.Display");
+	            System.out.println("\n0.Exit");
+	            choice = sc.nextInt();
+
+	            switch (choice) {
+	                case 1:
+	                    if (!cq.isFull()) {
+	                        System.out.print("Enter element: ");
+	                        cq.enqueue(sc.nextInt());
+	                    } else {
+	                        System.out.println("Queue Full");
+	                    }
+	                    break;
+
+	                case 2:
+	                    if (!cq.isEmpty()) {
+	                        cq.dequeue();
+	                    } else {
+	                        System.out.println("Queue Empty");
+	                    }
+	                    break;
+
+	                case 3:
+	                    if (!cq.isEmpty()) {
+	                        cq.display();
+	                    } else {
+	                        System.out.println("Queue Empty");
+	                    }
+	                    break;
+
+	                case 0:
+	                    System.out.println("Program Ended");
+	                    break;
+
+	                default:
+	                    System.out.println("Invalid Choice");
+	            }
+	        } while (choice != 0);
+	    }
+	}
+
+
+QUEUE
+package example.circularqueue;
+import java.util.Scanner;
+
+public class Queue {
+	
+	    int front, rear, maxSize;
+	    int[] queue;
+
+	    void createQueue(int size) {
+	        maxSize = size;
+	        front = 0;
+	        rear = -1;
+	        queue = new int[maxSize];
+	    }
+
+	    boolean isFull() {
+	        return rear == maxSize - 1;
+	    }
+
+	    boolean isEmpty() {
+	        return front > rear;
+	    }
+
+	    void enqueue(int data) {
+	        queue[++rear] = data;
+	        System.out.println(data + " enqueued");
+	    }
+
+	    void dequeue() {
+	        System.out.println(queue[front++] + " dequeued");
+	    }
+
+	    void display() {
+	        System.out.print("Queue elements: ");
+	        for (int i = front; i <= rear; i++)
+	            System.out.print(queue[i] + " ");
+	        System.out.println();
+	    }
+
+	    public static void main(String[] args) {
+	        Scanner sc = new Scanner(System.in);
+	        Queue q = new Queue();
+
+	        System.out.print("Enter queue size: ");
+	        int size = sc.nextInt();
+	        q.createQueue(size);
+
+	        int choice;
+	        do {
+	            System.out.println("\n1.Enqueue");
+	            System.out.println("\n2.Dequeue");
+	            System.out.println("\n3.Display");
+	            System.out.println("\n0.Exit");
+	            choice = sc.nextInt();
+
+	            switch (choice) {
+	                case 1:
+	                    if (!q.isFull()) {
+	                        System.out.print("Enter element: ");
+	                        q.enqueue(sc.nextInt());
+	                    } else
+	                        System.out.println("Queue Full");
+	                    break;
+
+	                case 2:
+	                    if (!q.isEmpty())
+	                        q.dequeue();
+	                    else
+	                        System.out.println("Queue Empty");
+	                    break;
+
+	                case 3:
+	                    if (!q.isEmpty())
+	                        q.display();
+	                    else
+	                        System.out.println("Queue Empty");
+	                    break;
+
+	                case 0:
+	                    System.out.println("Program Ended");
+	                    break;
+
+	                default:
+	                    System.out.println("Invalid Choice");
+	            }
+	        } while (choice != 0);
+	    }
+	
+}
+
+Q6.Singly Linked List
+
+SINGLY LINKED LIST
+
+
+package example.linked_list;
+import java.util.Scanner;
+
+	// user-defined Node class
+	class Node {
+	    int data;
+	    Node next;
+
+	    Node(int data) {
+	        this.data = data;
+	        this.next = null;
+	    }
+	}
+
+	public class Linked_List {
+
+	    Node root; // head of list
+
+	    // Insert at beginning
+	    void insert_begin(int data) {
+	        Node n = new Node(data);
+	        n.next = root;
+	        root = n;
+	    }
+
+	    // Insert at end
+	    void insert_end(int data) {
+	        Node n = new Node(data);
+
+	        if (root == null) {
+	            root = n;
+	        } else {
+	            Node t = root;
+	            while (t.next != null) {
+	                t = t.next;
+	            }
+	            t.next = n;
+	        }
+	    }
+
+	    // Delete node by value
+	    void delete_by_value(int value) {
+	        if (root == null) {
+	            System.out.println("List is empty");
+	            return;
+	        }
+
+	        if (root.data == value) {
+	            root = root.next;
+	            System.out.println(value + " deleted");
+	            return;
+	        }
+
+	        Node t = root;
+	        Node t2 = root;
+
+	        while (t != null) {
+	            if (t.data == value) {
+	                t2.next = t.next;
+	                System.out.println(value + " deleted");
+	                return;
+	            }
+	            t2 = t;
+	            t = t.next;
+	        }
+
+	        System.out.println("Element not found");
+	    }
+
+	    // Display list
+	    void display() {
+	        if (root == null) {
+	            System.out.println("List is empty");
+	        } else {
+	            Node t = root;
+	            while (t != null) {
+	                System.out.print("|" + t.data + "|->");
+	                t = t.next;
+	            }
+	            System.out.println("NULL");
+	        }
+	    }
+
+	    // Main method (menu-driven)
+	    public static void main(String[] args) {
+
+	        Scanner sc = new Scanner(System.in);
+	        Linked_List list = new Linked_List();
+	        int ch;
+
+	        do {
+	            System.out.println("\n--- Singly Linked List ---");
+	            System.out.println("1. Insert at Beginning");
+	            System.out.println("2. Insert at End");
+	            System.out.println("3. Delete by Value");
+	            System.out.println("4. Display");
+	            System.out.println("0. Exit");
+	            System.out.print("Enter choice: ");
+	            ch = sc.nextInt();
+
+	            switch (ch) {
+	                case 1:
+	                    System.out.print("Enter element: ");
+	                    list.insert_begin(sc.nextInt());
+	                    break;
+
+	                case 2:
+	                    System.out.print("Enter element: ");
+	                    list.insert_end(sc.nextInt());
+	                    break;
+
+	                case 3:
+	                    System.out.print("Enter value to delete: ");
+	                    list.delete_by_value(sc.nextInt());
+	                    break;
+
+	                case 4:
+	                    list.display();
+	                    break;
+
+	                case 0:
+	                    System.out.println("Exit");
+	                    break;
+
+	                default:
+	                    System.out.println("Invalid choice");
+	            }
+	        } while (ch != 0);
+
+	        sc.close();
+	    }
+	}
+
+
+
+DOUBLY LINKED LIST
+
+package example.linked_list;
+import java.util.Scanner;
+
+	// user-defined Dnode class
+	class Dnode {
+	    int data;
+	    Dnode left;
+	    Dnode right;
+
+	    Dnode(int data) {
+	        this.data = data;
+	        left = right = null;
+	    }
+	}
+
+	public class Doubly_LinkedList {
+
+	    Dnode root; // head of list
+
+	    // Insert at beginning
+	    void insert_begin(int data) {
+	        Dnode n = new Dnode(data);
+
+	        if (root == null)
+	            root = n;
+	        else {
+	            n.right = root;
+	            root.left = n;
+	            root = n;
+	        }
+	    }
+
+	    // Insert at end
+	    void insert_end(int data) {
+	        Dnode n = new Dnode(data);
+
+	        if (root == null)
+	            root = n;
+	        else {
+	            Dnode t = root;
+	            while (t.right != null)
+	                t = t.right;
+
+	            t.right = n;
+	            n.left = t;
+	        }
+	    }
+
+	    // Delete node by value
+	    void delete_by_value(int value) {
+
+	        if (root == null) {
+	            System.out.println("List is empty");
+	            return;
+	        }
+
+	        Dnode t = root;
+
+	        // case 1: first node
+	        if (root.data == value) {
+	            root = root.right;
+	            if (root != null)
+	                root.left = null;
+	            System.out.println(value + " deleted");
+	            return;
+	        }
+
+	        // search node
+	        while (t != null) {
+	            if (t.data == value) {
+	                // case 2: last node
+	                if (t.right == null)
+	                    t.left.right = null;
+	                // case 3: middle node
+	                else {
+	                    t.left.right = t.right;
+	                    t.right.left = t.left;
+	                }
+	                System.out.println(value + " deleted");
+	                return;
+	            }
+	            t = t.right;
+	        }
+
+	        System.out.println("Element not found");
+	    }
+
+	    // Display list
+	    void display() {
+	        if (root == null)
+	            System.out.println("List is empty");
+	        else {
+	            Dnode t = root;
+	            while (t != null) {
+	                System.out.print("<-|" + t.data + "|->");
+	                t = t.right;
+	            }
+	            System.out.println("NULL");
+	        }
+	    }
+
+	    // Main method
+	    public static void main(String[] args) {
+
+	        Scanner sc = new Scanner(System.in);
+	        Doubly_LinkedList list = new Doubly_LinkedList();
+	        int ch;
+
+	        do {
+	            System.out.println("\n--- Doubly Linked List ---");
+	            System.out.println("1. Insert at Beginning");
+	            System.out.println("2. Insert at End");
+	            System.out.println("3. Delete by Value");
+	            System.out.println("4. Display");
+	            System.out.println("0. Exit");
+	            System.out.print("Enter choice: ");
+	            ch = sc.nextInt();
+
+	            switch (ch) {
+	                case 1:
+	                    System.out.print("Enter element: ");
+	                    list.insert_begin(sc.nextInt());
+	                    break;
+
+	                case 2:
+	                    System.out.print("Enter element: ");
+	                    list.insert_end(sc.nextInt());
+	                    break;
+
+	                case 3:
+	                    System.out.print("Enter value to delete: ");
+	                    list.delete_by_value(sc.nextInt());
+	                    break;
+
+	                case 4:
+	                    list.display();
+	                    break;
+
+	                case 0:
+	                    System.out.println("Exit");
+	                    break;
+
+	                default:
+	                    System.out.println("Invalid choice");
+	            }
+
+	        } while (ch != 0);
+
+	        sc.close();
+	    }
+	
+}
+
+
+Q7.Binary Search Tree
+
+class Node {
+    int data;
+    Node left, right;
+
+    Node(int data) {
+        this.data = data;
+        left = right = null;
+    }
+}
+
+public class Tree_Class {
+
+    Node root;
+
+    // Insert into BST
+    void insert(Node r, Node n) {
+        if (root == null)
+            root = n;
+        else {
+            if (n.data < r.data) {
+                if (r.left == null)
+                    r.left = n;
+                else
+                    insert(r.left, n);
+            } else {
+                if (r.right == null)
+                    r.right = n;
+                else
+                    insert(r.right, n);
+            }
+        }
+    }
+
+    // Inorder Traversal (LNR)
+    void inorder(Node r) {
+        if (r != null) {
+            inorder(r.left);
+            System.out.print(r.data + " ");
+            inorder(r.right);
+        }
+    }
+
+    // Preorder Traversal (NLR)
+    void preorder(Node r) {
+        if (r != null) {
+            System.out.print(r.data + " ");
+            preorder(r.left);
+            preorder(r.right);
+        }
+    }
+
+    // Postorder Traversal (LRN)
+    void postorder(Node r) {
+        if (r != null) {
+            postorder(r.left);
+            postorder(r.right);
+            System.out.print(r.data + " ");
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Tree_Class t = new Tree_Class();
+
+        t.insert(t.root, new Node(10));
+        t.insert(t.root, new Node(20));
+        t.insert(t.root, new Node(5));
+        t.insert(t.root, new Node(15));
+        t.insert(t.root, new Node(30));
+        t.insert(t.root, new Node(1));
+        t.insert(t.root, new Node(41));
+        t.insert(t.root, new Node(6));
+
+        System.out.print("\nInorder Traversal: ");
+        t.inorder(t.root);
+
+        System.out.print("\nPreorder Traversal: ");
+        t.preorder(t.root);
+
+        System.out.print("\nPostorder Traversal: ");
+        t.postorder(t.root);
+    }
+}
+
+Q8.Graph Traversal
+package Graph;
+import java.util.ArrayList;
+import java.util.Scanner;
+public class BFS_Graph {
+	
+
+	
+
+	    int v;
+	    ArrayList<ArrayList<Integer>> adj;
+	    int visited[];
+
+	    BFS_Graph(int v) {
+	        this.v = v;
+	        adj = new ArrayList<>();
+	        visited = new int[v];
+
+	        for (int i = 0; i < v; i++) {
+	            adj.add(new ArrayList<>());
+	        }
+	    }
+
+	    // add edge
+	    void addEdge(int src, int dest) {
+	        adj.get(src).add(dest);
+	        adj.get(dest).add(src); // undirected graph
+	    }
+
+	    // BFS logic (same as your logic)
+	    public void BFS(int source) {
+	        int q[] = new int[v];
+	        int front = 0, rear = -1;
+
+	        visited[source] = 1;
+	        q[++rear] = source; // enqueue
+
+	        while (front <= rear) { // not empty
+	            int element = q[front++]; // dequeue
+	            System.out.print("V" + element + "-");
+
+	            for (int i : adj.get(element)) {
+	                if (visited[i] != 1) { // unvisited neighbour
+	                    visited[i] = 1;
+	                    q[++rear] = i; // enqueue
+	                }
+	            }
+	        }
+	    }
+
+	    public static void main(String[] args) {
+
+	        Scanner sc = new Scanner(System.in);
+
+	        System.out.print("Enter number of vertices: ");
+	        int v = sc.nextInt();
+
+	        BFS_Graph g = new BFS_Graph(v);
+
+	        System.out.print("Enter number of edges: ");
+	        int e = sc.nextInt();
+
+	        for (int i = 0; i < e; i++) {
+	            System.out.print("Enter edge (source destination): ");
+	            int src = sc.nextInt();
+	            int dest = sc.nextInt();
+	            g.addEdge(src, dest);
+	        }
+
+	        System.out.print("Enter source vertex for BFS: ");
+	        int source = sc.nextInt();
+
+	        System.out.println("BFS Traversal:");
+	        g.BFS(source);
+
+	        sc.close();
+	    }
+	}
+
+
+package Graph;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class DFS_Graph {
+	
+	    int v;
+	    ArrayList<ArrayList<Integer>> adj;
+	    int visited[];
+
+	    DFS_Graph(int v) {
+	        this.v = v;
+	        adj = new ArrayList<>();
+	        visited = new int[v];
+
+	        for (int i = 0; i < v; i++) {
+	            adj.add(new ArrayList<>());
+	        }
+	    }
+
+	    // add edge
+	    void addEdge(int src, int dest) {
+	        adj.get(src).add(dest);
+	        adj.get(dest).add(src); // undirected graph
+	    }
+
+	    // DFS logic 
+	    public void DFS(int source) {
+	        visited[source] = 1;
+	        System.out.println("V" + source);
+
+	        for (int i : adj.get(source)) {
+	            if (visited[i] != 1) {
+	                DFS(i);
+	            }
+	        }
+	    }
+
+	    public static void main(String[] args) {
+	        Scanner sc = new Scanner(System.in);
+
+	        System.out.print("Enter number of vertices: ");
+	        int v = sc.nextInt();
+
+	        DFS_Graph g = new DFS_Graph(v);
+
+	        System.out.print("Enter number of edges: ");
+	        int e = sc.nextInt();
+
+	        for (int i = 0; i < e; i++) {
+	            System.out.print("Enter edge (source destination): ");
+	            int src = sc.nextInt();
+	            int dest = sc.nextInt();
+	            g.addEdge(src, dest);
+	        }
+
+	        System.out.print("Enter source vertex for DFS: ");
+	        int source = sc.nextInt();
+
+	        System.out.println("DFS Traversal:");
+	        g.DFS(source);
+
+	        sc.close();
+	    }
+	
+
+}
+
+Q9.Hashing
+package example.hashing;
+
+	import java.util.HashMap;
+	import java.util.Map;
+	import java.util.Scanner;
+
+	// user-defined class
+	class Student {
+	    int rollNo;
+	    String name;
+
+	    Student(int rollNo, String name) {
+	        this.rollNo = rollNo;
+	        this.name = name;
+	    }
+
+	    void display() {
+	        System.out.println("Roll No: " + rollNo + ", Name: " + name);
+	    }
+	}
+
+	public class Hashing1 {
+	    public static void main(String[] args) {
+
+	        HashMap<Integer, Student> map = new HashMap<>();
+	        Scanner sc = new Scanner(System.in);
+	        int choice;
+
+	        do {
+	            System.out.println("\n1. Add Student");
+	            System.out.println("2. Search Student");
+	            System.out.println("3. Display All Students");
+	            System.out.println("4. Exit");
+	            System.out.print("Enter choice: ");
+	            choice = sc.nextInt();
+
+	            switch (choice) {
+
+	                case 1: // insert
+	                    System.out.print("Enter Roll Number: ");
+	                    int roll = sc.nextInt();
+
+	                    if (map.containsKey(roll)) {
+	                        System.out.println("Roll number already exists!");
+	                        break;
+	                    }
+
+	                    System.out.print("Enter Name: ");
+	                    String name = sc.next();
+
+	                    map.put(roll, new Student(roll, name));
+	                    System.out.println("Student Added Successfully");
+	                    break;
+
+	                case 2: // search
+	                    System.out.print("Enter Roll Number to search: ");
+	                    int searchRoll = sc.nextInt();
+
+	                    if (map.containsKey(searchRoll)) {
+	                        map.get(searchRoll).display();
+	                    } else {
+	                        System.out.println("Student Not Found");
+	                    }
+	                    break;
+
+	                case 3: // display
+	                    if (map.isEmpty()) {
+	                        System.out.println("No Records Found");
+	                    } else {
+	                        for (Map.Entry<Integer, Student> entry : map.entrySet()) {
+	                            entry.getValue().display();
+	                        }
+	                    }
+	                    break;
+
+	                case 4:
+	                    System.out.println("Exit");
+	                    break;
+
+	                default:
+	                    System.out.println("Invalid Choice");
+	            }
+
+	        } while (choice != 4);
+
+	        sc.close();
+	    }
+	
+
+}
+
+Q10.
+
+class Book {
+    String isbn;
+    String title;
+    String author;
+    boolean isIssued;
+
+    Book(String isbn, String title, String author) {
+        this.isbn = isbn;
+        this.title = title;
+        this.author = author;
+        this.isIssued = false;
+    }
+}
+
+import java.util.*;
+
+public class LibraryManagementSystem {
+
+    HashMap<String, Book> bookMap = new HashMap<>();
+    ArrayList<Book> bookList = new ArrayList<>();
+    Scanner sc = new Scanner(System.in);
+
+    // Add new book
+    void addBook() {
+        System.out.print("Enter ISBN: ");
+        String isbn = sc.nextLine();
+
+        if (bookMap.containsKey(isbn)) {
+            System.out.println("Duplicate ISBN not allowed!");
+            return;
+        }
+
+        System.out.print("Enter Title: ");
+        String title = sc.nextLine();
+
+        System.out.print("Enter Author: ");
+        String author = sc.nextLine();
+
+        Book b = new Book(isbn, title, author);
+        bookMap.put(isbn, b);
+        bookList.add(b);
+
+        System.out.println("Book added successfully.");
+    }
+
+    // Search by ISBN
+    void searchByISBN() {
+        System.out.print("Enter ISBN to search: ");
+        String isbn = sc.nextLine();
+
+        Book b = bookMap.get(isbn);
+        if (b != null) {
+            displayBook(b);
+        } else {
+            System.out.println("Book not found.");
+        }
+    }
+
+    // Search by Title
+    void searchByTitle() {
+        System.out.print("Enter Title to search: ");
+        String title = sc.nextLine();
+        boolean found = false;
+
+        for (Book b : bookList) {
+            if (b.title.equalsIgnoreCase(title)) {
+                displayBook(b);
+                found = true;
+            }
+        }
+        if (!found)
+            System.out.println("Book not found.");
+    }
+
+    // Issue Book
+    void issueBook() {
+        System.out.print("Enter ISBN to issue: ");
+        String isbn = sc.nextLine();
+
+        Book b = bookMap.get(isbn);
+        if (b != null && !b.isIssued) {
+            b.isIssued = true;
+            System.out.println("Book issued successfully.");
+        } else {
+            System.out.println("Book not available or already issued.");
+        }
+    }
+
+    // Return Book
+    void returnBook() {
+        System.out.print("Enter ISBN to return: ");
+        String isbn = sc.nextLine();
+
+        Book b = bookMap.get(isbn);
+        if (b != null && b.isIssued) {
+            b.isIssued = false;
+            System.out.println("Book returned successfully.");
+        } else {
+            System.out.println("Invalid return.");
+        }
+    }
+
+    // Display available books
+    void displayAvailableBooks() {
+        boolean found = false;
+        System.out.println("\nAvailable Books:");
+        for (Book b : bookList) {
+            if (!b.isIssued) {
+                displayBook(b);
+                found = true;
+            }
+        }
+        if (!found)
+            System.out.println("No books available.");
+    }
+
+    // Display book details
+    void displayBook(Book b) {
+        System.out.println("------------------------");
+        System.out.println("ISBN   : " + b.isbn);
+        System.out.println("Title  : " + b.title);
+        System.out.println("Author : " + b.author);
+        System.out.println("Status : " + (b.isIssued ? "Issued" : "Available"));
+    }
+
+    // Main Method
+    public static void main(String[] args) {
+
+        LibraryManagementSystem lib = new LibraryManagementSystem();
+        Scanner sc = new Scanner(System.in);
+        int choice;
+
+        do {
+            System.out.println("\n--- Library Menu ---");
+            System.out.println("1. Add Book");
+            System.out.println("2. Search by ISBN");
+            System.out.println("3. Search by Title");
+            System.out.println("4. Issue Book");
+            System.out.println("5. Return Book");
+            System.out.println("6. Display Available Books");
+            System.out.println("0. Exit");
+            System.out.print("Enter choice: ");
+
+            choice = sc.nextInt();
+            sc.nextLine(); // clear buffer
+
+            switch (choice) {
+                case 1 -> lib.addBook();
+                case 2 -> lib.searchByISBN();
+                case 3 -> lib.searchByTitle();
+                case 4 -> lib.issueBook();
+                case 5 -> lib.returnBook();
+                case 6 -> lib.displayAvailableBooks();
+                case 0 -> System.out.println("Thank you!");
+                default -> System.out.println("Invalid choice");
+            }
+        } while (choice != 0);
+    }
+}
+
+
+
+
+static int sequential_search(int a[],int key)
+    {
+        int i;
+        for(i=0;i<a.length;i++)
+        {
+            if(key==a[i])
+            {
+                return i;//position where we found the data
+            }
+        }
+        return -1;
+    }
+
+    public static void main(String[] args)
+    {
+        int a[]={11,9,22,5,77,33,88,33};
+        Scanner in=new Scanner(System.in);
+        System.out.println("Enter key:");
+        int key=in.nextInt();
+        int response=sequential_search(a,key);
+        if(response==-1)
+            System.out.println(key+" not found");
+        else
+            System.out.println(key+" found at "+response+" in "+Arrays.toString(a));
+
+
+    }
+
+static void bubble_sort(int a[])
+    {
+        int i,j,temp;
+        int pass=0;
+        for(i=0;i<a.length-1;i++)//passes n-1
+        {
+            for(j=0;j<a.length-1;j++)//sort by swap step j as second last so j+1 last
+            {
+                System.out.print("\npass:"+(pass++));
+                if(a[j]>a[j+1])
+                {
+                    temp=a[j];a[j]=a[j+1];a[j+1]=temp;
+                }
+            }
+        }
+
+
+public static void main(String[] args)
+    {
+       // int a[]={44,22,99,88,33,66,55,11,77};
+        int a[]={11,22,33,44,55,66,77,88,99};
+        System.out.println("\nStart before sorting:"+Arrays.toString(a));
+        //sorting call
+        //bubble_sort(a);
+        bubble_sort_v2(a);
+        System.out.println("\nAfter sorting:"+Arrays.toString(a));
+    }
+
+static void selection_sort(int a[])
+    {
+        int i,j,min,min_position;
+        for(i=0;i<a.length-1;i++)//passes n-1 9,8,7,6,5,4,3,2,1,0(stop)
+        {
+            //build ref
+            min=a[i];
+            min_position=i;
+            for(j=i+1;j<a.length;j++)//Loop will search for minimum.
+            {
+                if(a[j]<min)
+                {
+                   min=a[j];
+                   min_position=j;
+                }
+            }
+            //swap
+            a[min_position]=a[i];
+            a[i]=min;
+        }
+
+    }
+
+static void insertion_sort(int a[])
+    {
+        int i,j,new_element;
+        for(i=0;i<a.length-1;i++)//passes n-1 9,8,7,6,5,4,3,2,1,0(stop)
+        {
+            j=i+1;
+            new_element=a[j];
+            while(j>0 && a[j-1]>new_element)
+            {
+             a[j]=a[j-1];
+             j--;
+            }
+            a[j]=new_element;
+        }
+
+    }
+
+
