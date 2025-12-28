@@ -1,0 +1,50 @@
+package queue_example;
+
+public class Queue_Class {
+
+	int front, rare,MaxSize,queue[];
+    void create_queue(int size)
+    {
+        MaxSize=size;
+        rare=-1;
+        front =0;
+        queue=new int[MaxSize];
+    }
+    
+    void enqueue(int data)
+    {
+        
+        queue[++rare]=data;
+    }
+    //is_full:
+    // if tos is at last location return true(full)e else false
+    boolean is_full()
+    {
+        
+        return(rare==MaxSize-1);
+    }
+    
+    int dequeue()
+    {
+       
+        return(queue[front++]);
+    }
+
+
+    boolean is_empty()
+    {
+     
+        return(front>rare);
+    }
+   
+    void print_stack()
+    {
+        for(int i=front;i<=rare;i++)
+            System.out.print(queue[i]+" ,");
+    }
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}

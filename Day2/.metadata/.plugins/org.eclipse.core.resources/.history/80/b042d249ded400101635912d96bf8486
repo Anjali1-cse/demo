@@ -1,0 +1,10 @@
+package linked_list_example;
+
+public class Linked_List_Class {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}

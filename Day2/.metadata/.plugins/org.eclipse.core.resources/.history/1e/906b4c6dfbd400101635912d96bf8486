@@ -1,0 +1,67 @@
+package linked_list_example;
+
+public class Linked_List_Class {
+
+	
+	Node root;
+	 void insert_left(int data) {
+		 Node n = new Node(data);// create node
+		 if(root == null)// not assigned till now
+			 root = n;
+		 else
+			 n.next = root;//1
+		     root= n;
+		 
+	 }
+	 void delete_left(int data) {
+		
+		 if(root == null)// not assigned till now
+			 System.out.println("list empty");
+		 else {
+			 Node t = root;
+			 root = root.next;
+			 System.out.println(t.data +"Deleted");
+		 }
+		 
+		 
+	 }
+	 void insert_right(int data) {
+		 Node n = new Node(data);// create node
+		 if(root == null)// not assigned till now
+			 root = n;
+		 else {
+			 Node t = root;//1
+		     while(t.next!= null) {// right most
+		    	 t= t.next;
+		    	 t.next = n;
+		     }
+		 } 	 
+		 
+	 }
+	 void delete_right(int data) {
+			
+		 if(root == null)// not assigned till now
+			 System.out.println("list empty");
+		 else {
+			 Node t, t2;
+			 t =t2= root;
+			 while(t.next!= null) {
+				 t2=t;
+				 t=t.next;
+			 }
+			 if(t==root)
+				 root =null;
+			 else
+			        t2.next= null;
+			 System.out.println(t.data +"Deleted");
+		 }
+		 
+		 
+	 }
+	 
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}
